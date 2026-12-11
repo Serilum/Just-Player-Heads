@@ -1,7 +1,7 @@
 package com.serilum.justplayerheads;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.justplayerheads.forge.config.IntegrateForgeConfig;
 import com.serilum.justplayerheads.forge.events.ForgePlayerHeadEvent;
 import com.serilum.justplayerheads.util.Reference;

@@ -1,8 +1,8 @@
 package com.serilum.justplayerheads;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectivePlayerEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectivePlayerEvents;
 import com.serilum.justplayerheads.cmds.CommandJph;
 import com.serilum.justplayerheads.events.PlayerHeadEvent;
 import com.serilum.justplayerheads.util.Reference;

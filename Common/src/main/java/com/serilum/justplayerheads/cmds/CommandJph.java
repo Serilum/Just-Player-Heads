@@ -1,29 +1,30 @@
 package com.serilum.justplayerheads.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import com.natamus.collective.features.PlayerHeadCacheFeature;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.serilum.collective.features.PlayerHeadCacheFeature;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.permissions.Permissions;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public class CommandJph {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("jph")
-				.requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player && iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
 				.then(Commands.literal("head")
-				.then(Commands.argument("name", StringArgumentType.word())
-				.then(Commands.argument("amount", IntegerArgumentType.integer(1, 64))
+				.then(Commands.argument("name", StringArgument.word())
+				.then(Commands.argument("amount", IntegerArgument.integer(1, 64))
 				.executes((command) -> {
 					int amount = 1;
-					int specifiedAmount = IntegerArgumentType.getInteger(command, "amount");
+					int specifiedAmount = IntegerArgument.getInteger(command, "amount");
 					if (specifiedAmount > 1 && specifiedAmount <= 64) {
 						amount = specifiedAmount;
 					}
@@ -33,7 +34,7 @@ public class CommandJph {
 				}))))
 
 				.then(Commands.literal("head")
-				.then(Commands.argument("name", StringArgumentType.word())
+				.then(Commands.argument("name", StringArgument.word())
 				.executes((command) -> {
 					processJph(command, 1);
 					return 1;
@@ -52,7 +53,16 @@ public class CommandJph {
 	public static void processJph(CommandContext<CommandSourceStack> command, Integer amount) {
 		CommandSourceStack source = command.getSource();
 
-		String target = StringArgumentType.getString(command, "name");
+		String target = StringArgument.getString(command, "name");
+
+		Player player;
+		try {
+			player = source.getPlayerOrException();
+		}
+		catch (CommandSyntaxException ex) {
+			MessageFunctions.sendTranslatableMessage(source, "collective.shared.message.playeronly", ChatFormatting.RED);
+			return;
+		}
 
 		ItemStack headStack = PlayerHeadCacheFeature.getPlayerHeadStackFromCache(source.getLevel(), target);
 
@@ -62,7 +72,7 @@ public class CommandJph {
 			String message = "Succesfully generated the head of the player '" + target + "'.";
 			MessageFunctions.sendMessage(source, message, ChatFormatting.DARK_GREEN);
 
-			ItemFunctions.giveOrDropItemStack(source.getPlayer(), headStack);
+			ItemFunctions.giveOrDropItemStack(player, headStack);
 		}
 		else {
 			String message = "Unable to generate the player head. Either the player '" + target + "' does not exist or the Mojang API server has had too many requests in a short period of time.";

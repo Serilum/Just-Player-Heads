@@ -1,6 +1,6 @@
 package com.serilum.justplayerheads;
 
-import com.natamus.collective.features.PlayerHeadCacheFeature;
+import com.serilum.collective.features.PlayerHeadCacheFeature;
 import com.serilum.justplayerheads.config.ConfigHandler;
 
 public class ModCommon {

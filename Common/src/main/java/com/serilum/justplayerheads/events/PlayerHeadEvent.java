@@ -1,7 +1,7 @@
 package com.serilum.justplayerheads.events;
 
-import com.natamus.collective.data.GlobalVariables;
-import com.natamus.collective.features.PlayerHeadCacheFeature;
+import com.serilum.collective.data.GlobalVariables;
+import com.serilum.collective.features.PlayerHeadCacheFeature;
 import com.serilum.justplayerheads.config.ConfigHandler;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

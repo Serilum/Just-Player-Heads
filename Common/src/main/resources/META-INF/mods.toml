@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="justplayerheads"
-version="4.5"
+version="4.6"
 displayName="Just Player Heads"
 displayURL="https://serilum.com/mod/just-player-heads"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.justplayerheads]]
     modId="collective"
     mandatory=true
-    versionRange="[9.2,)"
+    versionRange="[9.5,)"
     ordering="NONE"
     side="BOTH"
 

@@ -6,9 +6,9 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.serilum.collective.features.PlayerHeadCacheFeature;
 import com.serilum.collective.functions.ItemFunctions;
 import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.justplayerheads.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.StringArgument;
@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 public class CommandJph {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("jph")
-				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+				.requires(Commands.hasPermission(Util.getJphCommandPermission()))
 				.then(Commands.literal("head")
 				.then(Commands.argument("name", StringArgument.word())
 				.then(Commands.argument("amount", IntegerArgument.integer(1, 64))

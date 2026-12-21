@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "justplayerheads",
-  "version": "4.5",
+  "version": "4.6",
 
   "name": "Just Player Heads",
   "description": "A minimalistic mod that adds a configurable chance for players to drop their respective heads on death and via a command. All heads are generated with texture-data.",
@@ -23,13 +23,13 @@
     "fabric": "*",
     "minecraft": ">=1.20",
     "java": ">=17",
-    "collective": ">=8.40"
+    "collective": ">=9.5"
   },
 
   "custom": {
     "modmenu": {
       "links": {
-        "Donate <3" : "https://serilum.com/donate"
+        "❤ Patreon" : "https://link.serilum.com/patreon"
       }
     }
   },
@@ -41,11 +41,10 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " Andrean Olgo",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
+	  " losivart",
 	  " MWS",
 	  " Tyler Behl"
   ]

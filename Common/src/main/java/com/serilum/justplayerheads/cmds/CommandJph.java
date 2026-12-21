@@ -7,6 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.natamus.collective.features.PlayerHeadCacheFeature;
 import com.natamus.collective.functions.ItemFunctions;
 import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.justplayerheads.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -16,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 public class CommandJph {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("jph")
-				.requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player && iCommandSender.hasPermission(2))
+				.requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player && Util.canUseJphCommand(iCommandSender))
 				.then(Commands.literal("head")
 				.then(Commands.argument("name", StringArgumentType.word())
 				.then(Commands.argument("amount", IntegerArgumentType.integer(1, 64))
